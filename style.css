@@ -1,0 +1,374 @@
+/* ==========================
+   1. GENERAL PAGE SETTINGS
+========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7fb;
+    color: #263445;
+    line-height: 1.7;
+}
+
+/* ==========================
+   2. HEADER
+========================== */
+
+header {
+    background: linear-gradient(135deg, #102a43, #244e70);
+    color: #ffffff;
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom: 5px solid #56b8b0;
+}
+
+header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 0 15px;
+   
+}
+
+header p {
+    font-size: 18px;
+    color: #d9e7f2;
+    margin: 0;
+}
+
+
+/* ==========================
+   3. NAVIGATION MENU
+========================== */
+
+nav {
+    background-color: #ffffff;
+    padding: 18px 10px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(16, 42, 67, 0.08);
+}
+
+nav a {
+    display: inline-block;
+    color: #244e70;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 5px 15px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #159a91;
+}
+
+/* ==========================
+   4. MAIN CONTENT
+========================== */
+
+main {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* ==========================
+   5. CONTENT SECTIONS
+========================== */
+
+section {
+    background-color: #ffffff;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    border: 1px solid #e2eaf2;
+    box-shadow: 0 5px 18px rgba(16, 42, 67, 0.05);
+}
+
+section h2 {
+    color: #173f5f;
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #56b8b0;
+}
+
+section h3 {
+    color: #244e70;
+    margin-bottom: 5px;
+}
+
+section p {
+    margin-top: 8px;
+}
+
+/* ==========================
+   6. SKILLS LIST
+========================== */
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+li::marker {
+    color: #159a91;
+}
+
+/* ==========================
+   7. LINKS AND BUTTONS
+========================== */
+
+.button {
+    display: inline-block;
+    background-color: #159a91;
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+/* Stylish WorkBC meeting notes */
+
+#notes-follow-up {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e0e7ed;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(21, 51, 77, 0.07);
+}
+
+#notes-follow-up h2 {
+    margin-bottom: 10px;
+    color: #15334d;
+}
+
+.notes-intro {
+    margin-bottom: 25px;
+    color: #5b6875;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.notes-field {
+    margin-bottom: 18px;
+}
+
+.notes-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #15334d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.notes-field input,
+.notes-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5dee7;
+    border-radius: 7px;
+    background: #fbfcfd;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 14px;
+}
+
+.notes-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.notes-field input:focus,
+.notes-field textarea:focus {
+    outline: none;
+    border-color: #55b8ad;
+    box-shadow: 0 0 0 3px rgba(85, 184, 173, 0.15);
+    background: #ffffff;
+}
+
+.notes-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.notes-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #15334d;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notes-buttons button:hover {
+    background: #244d6b;
+}
+
+#notes-status {
+    margin-top: 15px;
+    color: #246b5e;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    #notes-follow-up {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+    .notes-buttons {
+        flex-direction: column;
+    }
+
+    .notes-buttons button {
+        width: 100%;
+    }
+}
+
+/* FORCE WORKBC NOTES FIELDS INTO ONE VERTICAL COLUMN */
+
+#notes-follow-up #workbc-notes-form {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    width: 100% !important;
+}
+
+#notes-follow-up .notes-field {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 20px !important;
+}
+
+#notes-follow-up .notes-field label {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 8px !important;
+}
+
+#notes-follow-up .notes-field input,
+#notes-follow-up .notes-field textarea {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#notes-follow-up .notes-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+}
+
+.button:hover {
+    background-color: #10756f;
+}
+
+/* ==========================
+   8. FOOTER
+========================== */
+
+footer {
+    background-color: #102a43;
+    color: #d9e7f2;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ==========================
+   9. MOBILE RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 600px) {
+    header {
+        padding: 55px 15px;
+    }
+
+    header h1 {
+        font-size: 30px;
+        letter-spacing: 1px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    nav a {
+        margin: 6px 8px;
+    }
+
+    main {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    section h2 {
+        font-size: 22px;
+    }
+
+    /* Stack each WorkBC notes field vertically */
+
+#workbc-notes-form {
+    display: block !important;
+    width: 100%;
+}
+
+#workbc-notes-form .notes-field {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 22px 0 !important;
+}
+
+#workbc-notes-form .notes-field label {
+    display: block !important;
+    width: 100%;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+#workbc-notes-form .notes-field input,
+#workbc-notes-form .notes-field textarea {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#workbc-notes-form .notes-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+}
