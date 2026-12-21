@@ -1,0 +1,1154 @@
+
+/* =====================================================
+   WORKBC PROFESSIONAL PORTFOLIO
+   Complete Responsive Stylesheet
+   Theme: Professional Navy, Teal and White
+===================================================== */
+
+
+/* =====================================================
+   1. GLOBAL SETTINGS
+===================================================== */
+
+:root {
+    --navy: #102a43;
+    --navy-light: #244e70;
+    --navy-dark: #173f5f;
+
+    --teal: #159a91;
+    --teal-light: #56b8b0;
+    --teal-pale: #e9f5f4;
+
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #263445;
+    --muted: #64748b;
+
+    --border: #dce5ec;
+    --shadow: 0 5px 18px rgba(16, 42, 67, 0.07);
+
+    --radius: 13px;
+    --transition: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--teal);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--navy);
+}
+
+p {
+    margin-bottom: 15px;
+    max-width: 75ch;
+}
+
+ul,
+ol {
+    padding-left: 25px;
+    margin: 15px 0;
+}
+
+li {
+    margin-bottom: 9px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--navy-dark);
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+h2 {
+    font-size: clamp(23px, 3vw, 30px);
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+::selection {
+    background: var(--teal-light);
+    color: var(--navy);
+}
+
+
+/* =====================================================
+   2. HEADER
+===================================================== */
+
+.site-header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        var(--navy),
+        var(--navy-light)
+    );
+
+    color: var(--white);
+    text-align: center;
+    padding: 65px 20px;
+    border-bottom: 5px solid var(--teal-light);
+
+    animation: headerReveal 0.9s ease both;
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    top: -140px;
+    left: -70px;
+    pointer-events: none;
+}
+
+.site-header::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 50%;
+    bottom: -140px;
+    right: -50px;
+    pointer-events: none;
+}
+
+.site-header h1 {
+    color: var(--white);
+    letter-spacing: 2px;
+    margin: 10px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: #a7e4dd;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.tagline {
+    color: #e2eaf0;
+    font-size: 16px;
+    margin: 12px auto 0;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =====================================================
+   3. NAVIGATION
+===================================================== */
+
+.site-nav {
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    padding: 14px 18px;
+    box-shadow: 0 3px 12px rgba(16,42,67,0.06);
+
+    position: relative;
+    z-index: 10;
+}
+
+.site-nav a {
+    display: inline-block;
+    color: var(--navy-light);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 13px;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.site-nav a:hover {
+    background: var(--teal-pale);
+    color: var(--teal);
+    transform: translateY(-2px);
+}
+
+.site-nav a.active {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.site-nav a:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   4. MAIN CONTENT CONTAINER
+===================================================== */
+
+.container {
+    width: min(1050px, calc(100% - 40px));
+    margin: 40px auto;
+}
+
+.container > section {
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   5. HERO SECTION
+===================================================== */
+
+.hero-card {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #f0f8fa
+    );
+
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--teal);
+
+    border-radius: var(--radius);
+    padding: 42px;
+
+    box-shadow: var(--shadow);
+
+    animation: heroReveal 0.9s ease 0.15s both;
+}
+
+.hero-card::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(86,184,176,0.09);
+
+    top: -95px;
+    right: -65px;
+
+    pointer-events: none;
+
+    animation: floatingShape 7s ease-in-out infinite;
+}
+
+.hero-card h2 {
+    max-width: 700px;
+    color: var(--navy);
+    font-size: clamp(28px, 4vw, 38px);
+}
+
+.hero-card p {
+    position: relative;
+    z-index: 1;
+}
+
+.section-label {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+
+/* =====================================================
+   6. HERO BUTTONS
+===================================================== */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 12px 21px;
+    border-radius: 7px;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.primary-button {
+    background: var(--teal);
+    color: var(--white) !important;
+    border: 1px solid var(--teal);
+}
+
+.primary-button:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(16,42,67,0.14);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--navy) !important;
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+    background: var(--teal-pale);
+    border-color: var(--teal);
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   7. HERO DECORATION
+===================================================== */
+
+.hero-decoration {
+    position: absolute;
+    right: 45px;
+    bottom: 35px;
+    display: flex;
+    gap: 7px;
+    opacity: 0.6;
+}
+
+.hero-decoration span {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+.hero-decoration span:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.hero-decoration span:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+
+/* =====================================================
+   8. CARDS AND SECTIONS
+===================================================== */
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.card:hover {
+    border-color: #b9dcd8;
+    box-shadow: 0 12px 28px rgba(16,42,67,0.09);
+}
+
+.card h2 {
+    color: var(--navy);
+}
+
+.card h3 {
+    color: var(--navy-dark);
+}
+
+.card a {
+    font-weight: 600;
+}
+
+.card > a {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   9. GRID LAYOUTS
+===================================================== */
+
+.grid {
+    display: grid;
+    gap: 22px;
+}
+
+.grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid > * {
+    min-width: 0;
+}
+
+
+/* =====================================================
+   10. CAREER HIGHLIGHTS
+===================================================== */
+
+.career-highlight {
+    background: #f4f8fa;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+
+    transition: var(--transition);
+}
+
+.career-highlight:hover {
+    transform: translateY(-5px);
+    border-color: var(--teal-light);
+    box-shadow: var(--shadow);
+}
+
+.highlight-icon {
+    display: inline-block;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.career-highlight h3 {
+    color: var(--navy);
+}
+
+
+/* =====================================================
+   11. SKILL CARDS
+===================================================== */
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.skill-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 23px 17px;
+
+    text-align: center;
+
+    box-shadow: 0 4px 14px rgba(16,42,67,0.04);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+
+    animation: skillReveal 0.7s ease both;
+}
+
+.skill-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.skill-card:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+.skill-card:nth-child(4) {
+    animation-delay: 0.36s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--teal-light);
+    box-shadow: 0 12px 25px rgba(16,42,67,0.12);
+}
+
+.skill-icon {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    color: var(--navy);
+    font-size: 18px;
+}
+
+.skill-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   12. SKILL TAGS
+===================================================== */
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 18px 0;
+}
+
+.skill-tags span {
+    display: inline-block;
+
+    background: var(--teal-pale);
+    color: #176e6a;
+
+    padding: 7px 13px;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.skill-tags span:hover {
+    background: #cce9e6;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   13. PROJECT SHOWCASE
+===================================================== */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 22px 0;
+}
+
+.project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 27px;
+
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--teal-light);
+    box-shadow: 0 12px 25px rgba(16,42,67,0.10);
+}
+
+.project-card h3 {
+    color: var(--navy);
+    margin: 12px 0;
+}
+
+.project-card p {
+    font-size: 15px;
+}
+
+.project-number {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* =====================================================
+   14. NOTES AND INFORMATION BOXES
+===================================================== */
+
+.note {
+    background: #eaf6f5;
+    border-left: 5px solid var(--teal);
+
+    border-radius: 9px;
+    padding: 23px 26px;
+
+    color: var(--navy-dark);
+    margin: 25px 0;
+}
+
+.note strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+
+/* =====================================================
+   15. WORKBC NOTES FORM
+===================================================== */
+
+#workbc-notes-form {
+    width: 100%;
+    max-width: 100%;
+}
+
+#workbc-notes-form label {
+    display: block;
+    color: var(--navy-dark);
+    font-weight: 600;
+    margin: 17px 0 7px;
+}
+
+#workbc-notes-form input,
+#workbc-notes-form textarea,
+#workbc-notes-form select {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    padding: 12px 14px;
+
+    background: var(--white);
+    color: var(--text);
+
+    border: 1px solid #cbd7e1;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 16px;
+
+    transition: border-color var(--transition),
+                box-shadow var(--transition);
+}
+
+#workbc-notes-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#workbc-notes-form input:focus,
+#workbc-notes-form textarea:focus,
+#workbc-notes-form select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(21,154,145,0.12);
+    outline: none;
+}
+
+
+/* =====================================================
+   16. FORM BUTTONS
+===================================================== */
+
+#workbc-notes-form button,
+.form-button,
+button {
+    font: inherit;
+}
+
+#workbc-notes-form button,
+.form-button {
+    background: var(--navy);
+    color: var(--white);
+
+    border: none;
+    border-radius: 7px;
+
+    padding: 11px 19px;
+    margin: 10px 8px 5px 0;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+#workbc-notes-form button:hover,
+.form-button:hover {
+    background: var(--teal);
+    transform: translateY(-2px);
+}
+
+#workbc-notes-form button:focus-visible {
+    outline: 3px solid var(--teal-light);
+    outline-offset: 3px;
+}
+
+#notes-status {
+    margin-top: 15px;
+    color: #176e6a;
+    font-weight: 600;
+    min-height: 25px;
+}
+
+
+/* =====================================================
+   17. GENERAL TABLES
+===================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: var(--white);
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background: #f4f8fa;
+}
+
+
+/* =====================================================
+   18. CLOSING SECTION
+===================================================== */
+
+.closing-section {
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #edf7f6
+    );
+}
+
+.closing-section p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =====================================================
+   19. FOOTER
+===================================================== */
+
+footer {
+    background: var(--navy);
+    color: var(--white);
+
+    text-align: center;
+    padding: 28px 20px;
+
+    margin-top: 50px;
+}
+
+footer p {
+    color: #dbe7ef;
+    font-size: 14px;
+    margin: 4px auto;
+}
+
+
+/* =====================================================
+   20. ANIMATIONS
+===================================================== */
+
+@keyframes headerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes skillReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatingShape {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-15px, 20px);
+    }
+}
+
+@keyframes dotPulse {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+
+/* =====================================================
+   21. SCROLL REVEAL
+===================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   22. ACCESSIBILITY
+===================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* =====================================================
+   23. TABLET RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .site-header {
+        padding: 48px 20px;
+    }
+
+    .site-header h1 {
+        font-size: clamp(25px, 6vw, 36px);
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .tagline {
+        font-size: 15px;
+    }
+
+    .site-nav {
+        gap: 5px;
+        padding: 12px;
+    }
+
+    .site-nav a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .container {
+        width: calc(100% - 30px);
+        margin: 25px auto;
+    }
+
+    .hero-card {
+        padding: 30px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =====================================================
+   24. MOBILE RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .site-header {
+        padding: 38px 16px;
+    }
+
+    .site-header h1 {
+        font-size: 26px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .tagline {
+        font-size: 14px;
+    }
+
+    .site-nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 15px;
+    }
+
+    .site-nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+    }
+
+    .hero-card {
+        padding: 23px 20px;
+    }
+
+    .hero-card h2 {
+        font-size: 27px;
+    }
+
+    .hero-decoration {
+        right: 20px;
+        bottom: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .grid.two,
+    .grid.three {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions a {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    .skill-tags {
+        gap: 7px;
+    }
+
+    .skill-tags span {
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: normal;
+    }
+
+    #workbc-notes-form button,
+    .form-button {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    footer {
+        padding: 23px 15px;
+    }
+
+}
+
+
+/* =====================================================
+   25. SMALL MOBILE SCREENS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .site-header h1 {
+        font-size: 23px;
+    }
+
+    .hero-card h2 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: calc(100% - 18px);
+    }
+
+    .hero-card,
+    .card {
+        padding: 17px;
+    }
+
+    .skill-card,
+    .project-card {
+        padding: 18px;
+    }
+
+}
+
+
+/* =====================================================
+   END OF WORKBC PORTFOLIO STYLESHEET
+===================================================== */
